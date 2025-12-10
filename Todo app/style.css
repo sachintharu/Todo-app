@@ -1,0 +1,127 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+body.dark {
+  background: linear-gradient(135deg, #0f0f23, #1a1a2e);
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+body.dark .container { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); }
+
+.header {
+  padding: 25px 30px;
+  background: rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 {
+  color: white;
+  font-size: 28px;
+  font-weight: 600;
+}
+.theme-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.theme-btn:hover { background: rgba(255,255,255,0.2); }
+
+.input-container {
+  padding: 25px 30px 15px;
+  display: flex;
+  gap: 12px;
+}
+#todoInput {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+#todoInput::placeholder { color: rgba(255,255,255,0.7); }
+#addBtn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#addBtn:hover { background: #ff5252; transform: scale(1.1); }
+
+#todoList li {
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  font-size: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  animation: slideIn 0.4s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } }
+
+#todoList li input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+#todoList li.completed span { text-decoration: line-through; opacity: 0.6; }
+.delete-btn {
+  margin-left: auto;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.footer {
+  padding: 20px 30px;
+  background: rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 15px;
+}
+.clear-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.clear-btn:hover { background: rgba(255,255,255,0.2); }
